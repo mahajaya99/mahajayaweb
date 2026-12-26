@@ -1256,3 +1256,12 @@ document.getElementById('todayPill').textContent = new Date().toLocaleDateString
   }
 })();
 
+
+// ================= TAMPILAN HP: label kolom untuk tabel versi kartu =================
+document.querySelectorAll('.table-wrap table').forEach(table=>{
+  const heads = [...table.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+  const body = table.tBodies[0];
+  const beriLabel = ()=>[...body.rows].forEach(tr=>[...tr.cells].forEach((td,i)=>{ td.dataset.label = heads[i] || ''; }));
+  new MutationObserver(beriLabel).observe(body, { childList:true });
+  beriLabel();
+});
