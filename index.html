@@ -3,7 +3,7 @@
 <head>
 <base target="_top">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MahaJayaNet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -200,6 +200,20 @@
 
       <!-- ===================== PELANGGAN ===================== -->
       <section class="view" id="view-pelanggan">
+        <div class="pel-summary">
+          <div class="stat-card" id="cardPelTotal">
+            <div class="stat-label">Total pelanggan</div>
+            <div class="stat-value" id="jmlPelTotal">–</div>
+          </div>
+          <div class="stat-card" id="cardPelAktif">
+            <div class="stat-label">Aktif</div>
+            <div class="stat-value" id="jmlPelAktif" style="color:var(--success)">–</div>
+          </div>
+          <div class="stat-card" id="cardPelNonaktif">
+            <div class="stat-label">Nonaktif</div>
+            <div class="stat-value" id="jmlPelNonaktif" style="color:var(--danger)">–</div>
+          </div>
+        </div>
         <div class="toolbar">
           <div class="toolbar-left">
             <div class="search-wrap">

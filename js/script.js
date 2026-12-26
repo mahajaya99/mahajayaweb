@@ -775,10 +775,22 @@ async function loadPelangganTable(){
     showDataLoaded();
   }catch(err){ hideDataPopup(); tbody.innerHTML = `<tr class="loading-row"><td colspan="11">Gagal memuat: ${err.message} &mdash; <a href="#" onclick="loadView(currentView);return false">Coba lagi</a></td></tr>`; }
 }
+// Ringkasan di atas tabel. Dihitung dari SEMUA pelanggan (tidak terpengaruh pencarian).
+function renderRingkasanPelanggan_(filter){
+  const total = pelangganCache.length;
+  const aktif = pelangganCache.filter(p=>isAktif(p.status)).length;
+  const jumlah = { Total: total, Aktif: aktif, Nonaktif: total - aktif };
+  Object.keys(jumlah).forEach(k=>{
+    document.getElementById('jmlPel'+k).textContent = jumlah[k] + ' orang';
+    // Tanpa filter: tampilkan ketiganya. Dengan filter: hanya kartu yang dipilih.
+    document.getElementById('cardPel'+k).hidden = !!filter && filter !== k;
+  });
+}
 function renderPelangganTable(){
   const tbody = document.getElementById('tblPelanggan');
   const q = (document.getElementById('searchPelanggan').value||'').toLowerCase();
   const st = document.getElementById('filterStatusPelanggan').value;
+  renderRingkasanPelanggan_(st);
   const rows = pelangganCache.filter(p=>{
     const matchQ = !q || (p.nama+p.id+p.alamat).toLowerCase().includes(q);
     // Bandingkan status tanpa peduli huruf besar/kecil (isAktif_ sama seperti di backend) —
@@ -1256,3 +1268,12 @@ document.getElementById('todayPill').textContent = new Date().toLocaleDateString
   }
 })();
 
+
+// ================= TAMPILAN HP: label kolom untuk tabel versi kartu =================
+document.querySelectorAll('.table-wrap table').forEach(table=>{
+  const heads = [...table.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+  const body = table.tBodies[0];
+  const beriLabel = ()=>[...body.rows].forEach(tr=>[...tr.cells].forEach((td,i)=>{ td.dataset.label = heads[i] || ''; }));
+  new MutationObserver(beriLabel).observe(body, { childList:true });
+  beriLabel();
+});
